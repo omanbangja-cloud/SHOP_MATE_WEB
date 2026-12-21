@@ -1,0 +1,22 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const src=fs.readFileSync(__dirname+'/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+async function mount(state,role='MEMBER'){
+ const elements={},calls=[],stub=()=>({innerHTML:'',style:{},addEventListener(){},classList:{remove(){}},open:false,showModal(){this.open=true},close(){this.open=false}});
+ const ctx={console,URL,document:{getElementById(id){return elements[id]||(elements[id]=stub())},addEventListener(){}},setTimeout,clearTimeout,confirm:()=>true,scrollTo(){}};
+ ctx.window=ctx;Object.defineProperty(ctx,'top',{get(){return ctx},configurable:false});
+ const profile={userId:'U001',name:'테스트',role};
+ ctx.supabase={createClient(){return {auth:{getSession:async()=>({data:{session:state?{}:null},error:null}),getUser:async()=>({data:{user:{id:'mock',email:'test@example.com'}}}),onAuthStateChange(){}},rpc:async(n,p)=>{calls.push(p);return {data:p.p_action==='membership'?{state,profile,subId:'SMU001'}:p.p_action==='selectProfile'?{profile}:p.p_action==='home'?{memo:[{item_id:'m1',item_name:'우유',status:'TODO'}],watch:[{watch_id:'w1',product_name:'상품',search_keyword:'AB12345',target_price_krw:30000,status:'WATCHING'}],partner:{subId:'SMU001'}}:p.p_action==='admin.list'?{users:[{userId:'U001',name:'테스트',role:'ADMIN',email:'test@example.com',status:'ACTIVE',subId:'SMU001'},{userId:'U002',name:'기존 사용자',role:'MEMBER',email:null,status:'PENDING'}]}:p.p_action==='admin.applications'?[{authId:'mock2',name:'신청',email:'user@example.com'}]:p.p_action==='admin.integrations'?{runs:[],hourlyCoupang:0}:p.p_action==='admin.report'?[]:[],error:null}},functions:{invoke:async(n,p)=>({data:p.body.action==='status'?{coupangConfigured:true,naverConfigured:false}:{results:[{provider:'COUPANG',state:'OK',fetchedAt:'2026-12-21T00:00:00Z',items:[{title:'AB12345 정품',price:20000,shipping:0,url:'https://www.coupang.com/vp/products/1',provider:'쿠팡',market:'NEW'},{title:'AB12345 배송비 미확인',price:1000,shipping:null,url:'https://www.coupang.com/vp/products/2',provider:'쿠팡',market:'NEW'}]},{provider:'NAVER_WEB',state:'NOT_CONFIGURED',items:[]}]},error:null})}}}};
+ vm.createContext(ctx);
+ const injected=src.replace("document.title='SHOP MATE · v2.1';render();run(initAuth);","window.test={S,render,memberScreen,smart,watch,detail,partner,report,my,adminPage,openAdmin,search,guessModel,validGTIN,remotePanel,remoteItems,adminApproveModal,totalCost,compareMsg,historyPage,purchasesPage,unitPage};document.title='SHOP MATE · v2.1';render();run(initAuth);");
+ vm.runInContext(injected,ctx);await new Promise(r=>setTimeout(r,20));return {ctx,elements,test:ctx.test,calls};
+}
+(async()=>{
+ const expected=[[null,'Google 계정으로 시작'],['UNREGISTERED','가입 신청'],['PENDING','승인 대기 중'],['REJECTED','가입 신청 다시 하기'],['SUSPENDED','이용이 제한된 계정'],['NEEDS_SUBID','Sub ID 연결 대기'],['ACTIVE','간편 장보기 목록']];
+ for(const [state,label] of expected){const m=await mount(state);assert(m.elements.app.innerHTML.includes(label),state);if(state&&state!=='ACTIVE')assert(!m.calls.some(x=>x.p_action==='home'));}
+ const m=await mount('ACTIVE','ADMIN'),t=m.test;assert.deepEqual(Array.from(t.guessModel('모델명: VS28C973ESK 750ML')),['VS28C973ESK']);assert(t.validGTIN('8801234567893'));assert(!t.validGTIN('8801234567894'));assert.equal(t.totalCost({price:1000,shipping:null}),null);
+ await t.openAdmin();assert(m.elements.app.innerHTML.includes('신규 가입 신청'));assert(m.elements.app.innerHTML.includes('미연결'));t.adminApproveModal('mock2');assert(m.elements.modal.innerHTML.includes('기존 사용자'));assert(m.elements.modal.innerHTML.includes('새 프로필 생성'));
+ t.search('AB12345','AB12345');await new Promise(r=>setTimeout(r,30));assert(m.elements.app.innerHTML.includes('AB12345 정품'));assert(m.elements.app.innerHTML.includes('20,000원'));assert(m.elements.app.innerHTML.includes('API 키 미등록'));assert(m.elements.app.innerHTML.includes('배송비 미확인'));assert.equal(t.remoteItems().length,2);
+ for(const f of ['smart','watch','detail','partner','report','my','historyPage','purchasesPage','unitPage']){const html=t[f]();assert(typeof html==='string'&&html.length>0,f);assert(!html.includes('undefined'),f);}
+ const member=await mount('ACTIVE');assert(!member.test.my().includes('관리자 설정'));assert(member.test.adminPage().includes('관리자 권한이 필요합니다.'));
+ console.log('PASS: 7 auth states, profile access, admin approval, GTIN/model, remote search + price comparison, 9 existing views');
+})().catch(e=>{console.error(e);process.exit(1)});
