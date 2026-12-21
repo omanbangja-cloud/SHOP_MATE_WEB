@@ -15,12 +15,13 @@
 </head>
 <body>
 <div class="busy" id="busy"></div>
-<div id="app" class="shell"></div>
+<div id="app" class="shell"><main class="login"><div class="brand"><span class="logo">SM</span>SHOP MATE</div><p>화면을 불러오는 중입니다.</p><p class="muted">잠시 후에도 화면이 바뀌지 않으면 새로고침해 주세요.</p></main></div>
 <div id="toast" role="status" aria-live="polite" class="toast"></div>
 <dialog id="modal" class="modal"></dialog>
 <input id="photo" class="hide" type="file" accept="image/*" capture="environment">
 <input id="barcodePhoto" class="hide" type="file" accept="image/*" capture="environment">
 <script>
+(()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const h=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -34,14 +35,15 @@ Object.assign(S,{user:null,authReady:false,adminData:{users:[]},adminReport:[],a
 const DB_URL='https://dmdikjekusmdkdpiidpc.supabase.co';
 const DB_KEY='sb_publishable_7TtaoXTjTsKrv-fXQHDpWg_Q7VvIosS';
 const APP_URL='https://omanbangja-cloud.github.io/SHOP_MATE_WEB/';
-const db=window.supabase?window.supabase.createClient(DB_URL,DB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+let db=null,dbInitError='';
+try{if(window.supabase?.createClient)db=window.supabase.createClient(DB_URL,DB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}catch(e){dbInitError=e?.message||'설정 초기화 실패';}
 let toastTimer=0;
 function toast(msg,error=false){const t=$('toast');t.textContent=msg;t.className='toast'+(error?' error':'');t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3500);}
 async function api(action,params={}){if(!db||!S.user)throw new Error('Google 로그인이 필요합니다.');const actor=S.user.id;const {data,error}=await db.rpc('sm_api',{p_action:action,p_profile_id:S.profile?.userId||null,p_payload:params});if(error)throw new Error(error.message);if(S.user?.id!==actor)throw new Error('로그인 계정이 변경되었습니다.');return data;}
 async function loginGoogle(){if(!db)throw new Error('Supabase 연결 모듈을 불러오지 못했습니다.');const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:APP_URL,queryParams:{prompt:'select_account'}}});if(error)throw error;}
 function clearProfile(){Object.assign(S,{profile:null,profiles:[],memo:[],watch:[],links:[],partner:{},report:[],history:[],purchases:[],adminData:{users:[]},adminReport:[],query:'',view:'',tab:'smart',token:''});}
 async function logout(){if(db){const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;}clearProfile();S.user=null;S.error='';S.authReady=true;closeModal();render();}
-async function initAuth(){clearProfile();S.error='';S.authReady=false;S.user=null;render();try{if(!db)throw new Error('연결 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하세요.');const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session){const verified=await db.auth.getUser();if(verified.error)throw verified.error;S.user=verified.data.user;await loadProfiles();}}catch(e){S.error=e.message||String(e);}finally{S.authReady=true;render();}}
+async function initAuth(){clearProfile();S.error='';S.authReady=false;S.user=null;render();try{if(!db)throw new Error(dbInitError||'연결 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하세요.');const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session){const verified=await db.auth.getUser();if(verified.error)throw verified.error;S.user=verified.data.user;await loadProfiles();}}catch(e){S.error=e.message||String(e);}finally{S.authReady=true;render();}}
 
 function err(e){toast(e.message||String(e),true);}
 async function run(fn){if(S.busy)return;S.busy=true;$('busy').style.display='block';try{await fn();}catch(e){err(e);}finally{S.busy=false;$('busy').style.display='none';}}
@@ -55,7 +57,7 @@ function href(url,label,cls='linkbtn'){const u=safeUrl(url);return u?'<a class="
 function external(q,type){const urls={coupang:'https://www.coupang.com/np/search?q=',naver:'https://search.shopping.naver.com/ns/search?query='};if(urls[type])return urls[type]+encodeURIComponent(q);const site={used:'site:web.joongna.com',bunjang:'site:m.bunjang.co.kr',carrot:'site:daangn.com'}[type]||'';return 'https://www.google.com/search?q='+encodeURIComponent((site+' '+q).trim());}
 function heading(title,sub='',extra=''){return '<div class="section-head"><div><h1>'+title+'</h1>'+(sub?'<p class="muted">'+sub+'</p>':'')+'</div>'+extra+'</div>';}
 function backHead(title){return '<div class="section-head"><div class="row">'+btn('‹','back','back')+'<h1>'+title+'</h1></div></div>';}
-function top(){return '<header class="top"><div class="brandrow"><div class="brand"><span class="logo">SM</span>SHOP MATE</div><button class="profilebutton" data-action="profile"><span class="avatar">'+h(S.profile.name.slice(0,1))+'</span>'+h(S.profile.name)+' <span>⌄</span></button></div><form class="search" id="globalSearch"><button class="icon-btn" type="submit" aria-label="검색"><span class="glyph searchglass"></span></button><input id="query" name="query" value="'+h(S.query)+'" placeholder="찾고 싶은 상품 검색" autocomplete="off" aria-label="찾고 싶은 상품 검색"><button type="button" class="icon-btn" data-action="voice" title="음성 검색" aria-label="음성 검색"><span class="glyph mic"></span></button><button type="button" class="icon-btn" data-action="photo" title="사진 검색 보조" aria-label="사진 검색 보조"><span class="glyph camera"></span></button><button type="button" class="icon-btn" data-action="barcode" title="바코드 검색" aria-label="바코드 검색"><span class="glyph barcode"></span></button></form></header>';}
+function headerView(){return '<header class="top"><div class="brandrow"><div class="brand"><span class="logo">SM</span>SHOP MATE</div><button class="profilebutton" data-action="profile"><span class="avatar">'+h(S.profile.name.slice(0,1))+'</span>'+h(S.profile.name)+' <span>⌄</span></button></div><form class="search" id="globalSearch"><button class="icon-btn" type="submit" aria-label="검색"><span class="glyph searchglass"></span></button><input id="query" name="query" value="'+h(S.query)+'" placeholder="찾고 싶은 상품 검색" autocomplete="off" aria-label="찾고 싶은 상품 검색"><button type="button" class="icon-btn" data-action="voice" title="음성 검색" aria-label="음성 검색"><span class="glyph mic"></span></button><button type="button" class="icon-btn" data-action="photo" title="사진 검색 보조" aria-label="사진 검색 보조"><span class="glyph camera"></span></button><button type="button" class="icon-btn" data-action="barcode" title="바코드 검색" aria-label="바코드 검색"><span class="glyph barcode"></span></button></form></header>';}
 function nav(){return '<nav class="nav" aria-label="주 메뉴">'+tabs.map(([k,i,n])=>'<button type="button" data-action="tab" data-id="'+k+'" class="'+(S.tab===k?'active':'')+'"><span class="navicon">'+i+'</span><span>'+n+'</span></button>').join('')+'</nav>';}
 function render(){if(!S.profile){let body='';if(!S.authReady)body=empty('Google 계정 확인 중…');else if(!S.user){body='<h1>스마트하게 쇼핑하세요</h1><p class="muted">장보기부터 관심상품, 쿠팡파트너스까지</p><div style="margin-top:26px">'+btn('<span class="google-g">G</span> Google 계정으로 시작','google-login','primary wide')+'</div>';}else{body='<h1>누가 쇼핑하나요?</h1><p class="muted break">'+h(S.user.email||'Google 계정')+'</p><div style="margin-top:20px">'+(S.profiles.length?S.profiles.map(p=>'<button class="profilecard" data-action="choose" data-id="'+h(p.userId)+'"><span class="avatar">'+h(p.name.slice(0,1))+'</span><span class="grow"><b>'+h(p.name)+'</b></span><span class="chevron">›</span></button>').join(''):empty(S.error?'프로필을 불러오지 못했습니다.':'연결된 프로필이 없습니다. 관리자에게 이 Google 계정을 등록해 달라고 요청하세요.'))+'</div>'+(S.profiles.length>1?'<p class="info">현재 한 Google 계정에 여러 프로필이 연결되어 있습니다.</p>':'')+btn('Google 로그아웃','logout','secondary wide');}if(S.error)body+='<div class="info break">'+h(S.error)+'</div>'+btn('다시 시도','retry','secondary wide');$('app').innerHTML='<main class="login"><div class="brand"><span class="logo">SM</span>SHOP MATE</div>'+body+'</main>';return;}
 
@@ -67,7 +69,7 @@ else if(S.view==='history')page=historyPage();
 else if(S.view==='purchases')page=purchasesPage();
 else if(S.view==='admin')page=adminPage();
 else page=({smart,watch,partner,report,my})[S.tab]();
-$('app').innerHTML=top()+'<main class="content">'+page+'</main>'+nav();}
+$('app').innerHTML=headerView()+'<main class="content">'+page+'</main>'+nav();}
 function smart(){const todo=S.memo.filter(x=>x.status!=='DONE'),done=S.memo.filter(x=>x.status==='DONE'),total=todo.length+done.length;return heading('스마트 쇼핑','오늘 필요한 상품을 간편하게 정리하세요.')+
 '<section class="hero card"><div class="row between"><span class="muted">오늘의 장보기</span><span class="tag green">'+done.length+'/'+total+' 완료</span></div><h2>장보기 목록</h2><p class="muted">구매할 상품 '+todo.length+'개</p><div class="progress"><i style="width:'+(total?done.length/total*100:0)+'%"></i></div></section>'+
 '<section class="card"><div class="titleline"><h2>간편 장보기 목록</h2><span class="tag">'+todo.length+'개</span></div><form id="memoAdd" class="row"><input name="name" maxlength="160" placeholder="예: 우유, 계란, 사과" required><button class="primary" type="submit">＋ 추가</button></form><p class="muted" style="margin:7px 0 14px">쉼표로 여러 상품을 한 번에 추가할 수 있어요.</p>'+
@@ -168,6 +170,7 @@ $('photo').addEventListener('change',()=>{const file=$('photo').files[0];if(!fil
 $('barcodePhoto').addEventListener('change',async()=>{const f=$('barcodePhoto').files[0];if(!f)return;try{const img=await createImageBitmap(f);const list=await new BarcodeDetector().detect(img);img.close();if(list.length){barcodeManual(list[0].rawValue);}else{barcodeManual();toast('바코드를 인식하지 못했습니다.');}}catch(_){barcodeManual();}finally{$('barcodePhoto').value='';}});
 document.title='SHOP MATE';render();run(initAuth);
 if(db)db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){clearProfile();S.user=null;S.authReady=true;S.error='';closeModal();render();}});
+})();
 </script>
 </body>
 </html>
