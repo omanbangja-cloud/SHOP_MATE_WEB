@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f5f8">
-<title>SHOP MATE · v2.1</title>
+<title>SHOP MATE · v2.1.1</title>
 <style>
 :root{--bg:#f3f5f8;--card:#fff;--ink:#182b3f;--muted:#778392;--line:#e8edf2;--green:#147d70;--greenbg:#eaf6f2;--blue:#397abd;--orange:#d88a39;--red:#b94141;--r:18px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;font-size:14px;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}button{border:0;background:transparent;color:inherit}a{color:inherit;text-decoration:none}input,select,textarea{width:100%;border:1px solid #dfe5ec;background:#fff;color:var(--ink);border-radius:10px;padding:11px 12px;min-width:0;outline:none}input:focus,select:focus,textarea:focus{border-color:#75b8ad;box-shadow:0 0 0 3px #147d7010}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;margin:0}textarea{resize:vertical;min-height:75px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.8px}h2{font-size:18px;letter-spacing:-.5px}h3{font-size:15px}small,.muted{color:var(--muted);font-size:12px}.shell{max-width:820px;margin:0 auto;min-height:100vh}.top{position:sticky;top:0;z-index:8;background:rgba(243,245,248,.98);padding:15px 22px 10px}.brandrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:-.7px;font-size:19px}.logo{display:grid;place-items:center;background:#18394c;color:#c7efe3;width:34px;height:34px;border-radius:11px;font-size:14px;letter-spacing:-1px;font-weight:900}.profilebutton{display:flex;gap:7px;align-items:center;font-size:12px;color:#45586b;background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:22px}.avatar{display:grid;place-items:center;background:#dceee9;color:#176f61;width:24px;height:24px;border-radius:50%;font-weight:800}.search{display:flex;align-items:center;gap:4px;border:1px solid #e2e7ed;background:#fff;border-radius:15px;padding:4px 8px;box-shadow:0 2px 9px #152d3b04}.search input{flex:1;border:0;box-shadow:none;background:transparent;padding:10px 4px}.search .icon-btn{flex:none;padding:8px 7px}.icon-btn{width:34px;height:36px;display:inline-grid;place-items:center;border-radius:9px;font-size:20px;color:#466074}.icon-btn:hover{background:#eef3f6}.glyph{display:block;width:19px;height:19px;line-height:19px;position:relative;text-align:center;font-size:19px}.searchglass:before{content:'';position:absolute;border:1.8px solid currentColor;border-radius:50%;width:11px;height:11px;left:1px;top:1px}.searchglass:after{content:'';position:absolute;background:currentColor;width:8px;height:1.8px;transform:rotate(45deg);left:11px;top:13px;border-radius:4px}.mic:before{content:'';position:absolute;left:6px;top:0;width:7px;height:12px;border:1.7px solid currentColor;border-radius:8px}.mic:after{content:'';position:absolute;left:2px;top:7px;width:14px;height:10px;border:1.7px solid currentColor;border-top:0;border-radius:0 0 10px 10px;box-shadow:0 3px 0 -1px currentColor}.camera:before{content:'';position:absolute;left:0;top:4px;width:19px;height:13px;border:1.7px solid currentColor;border-radius:3px}.camera:after{content:'';position:absolute;left:6px;top:7px;width:7px;height:7px;border:1.7px solid currentColor;border-radius:50%;box-shadow:0 -7px 0 -1px currentColor}.barcode{background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 7px);height:15px;width:19px;border-left:1px solid currentColor;border-right:1px solid currentColor}.content{padding:12px 22px 112px}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:820px;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px 18px 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 25px #11283b08}.nav button{display:grid;justify-items:center;gap:3px;padding:5px 0;color:#8b97a4;font-size:11px;font-weight:650}.nav .navicon{font-size:23px;line-height:27px;width:38px;height:30px;border-radius:10px}.nav button.active{color:var(--green);font-weight:800}.nav button.active .navicon{background:var(--greenbg)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}.section-head p{margin-top:4px}.card{background:#fff;border:1px solid #eef1f4;border-radius:var(--r);padding:16px;margin-bottom:13px;box-shadow:0 3px 14px #182b3f03}.hero{background:#18394c;color:#fff;padding:20px 19px;border:none}.hero .muted{color:#b4d1d7}.hero h2{font-size:22px;margin:5px 0 4px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.stack{display:grid;gap:9px}.grow{flex:1;min-width:0}.wrap{flex-wrap:wrap}.titleline{display:flex;align-items:center;gap:8px;margin-bottom:12px}.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 8px;background:#edf1f6;color:#64778a;white-space:nowrap}.tag.green{background:var(--greenbg);color:var(--green)}.tag.blue{background:#edf4fc;color:var(--blue)}.tag.orange{background:#fff2e2;color:#bf772c}.primary,.secondary,.quiet,.danger{border-radius:11px;padding:10px 13px;font-size:13px;font-weight:750;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}.primary{color:#fff;background:var(--green)}.secondary{border:1px solid #e0e6ec;background:#fff;color:#334b60}.quiet{background:#eef3f5;color:#3f5868}.danger{color:var(--red);background:#fff1f1}.small{font-size:12px;padding:6px 9px;border-radius:9px}.wide{width:100%}.progress{height:7px;border-radius:9px;background:#ffffff28;overflow:hidden;margin-top:15px}.progress i{display:block;height:100%;background:#8bdcc3;border-radius:9px}.tilegrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}.tile{border:1px solid #e9edf2;background:#fff;border-radius:15px;padding:14px;text-align:left;min-height:98px;display:grid;gap:5px}.tilemark{font-size:20px;color:var(--green);line-height:24px}.tile b{font-size:14px}.divider{height:1px;background:var(--line);margin:14px 0}.listrow{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border-bottom:0;padding-bottom:3px}.listrow:first-child{padding-top:3px}.done-row{padding:7px 0;color:#8994a0;font-size:12px}.done-row .itemname{text-decoration:line-through}.titlebutton{text-align:left;display:block;padding:0;font-weight:750}.point{color:var(--green);font-weight:700}.empty{font-size:13px;color:var(--muted);text-align:center;padding:25px 10px}.product-icon{width:50px;height:50px;flex:none;display:grid;place-items:center;background:#eef3f5;color:#79939c;border-radius:13px;font-size:25px}.product-icon.large{width:72px;height:72px;font-size:35px}.watchrow{display:flex;width:100%;text-align:left;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}.watchrow:last-child{border:0;padding-bottom:2px}.watchrow strong{font-size:15px;display:block;overflow-wrap:anywhere}.chevron{color:#a1afba;font-size:22px}.meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:4px}.back{padding:4px 10px 4px 0;font-size:22px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:13px}.metric{border-radius:15px;padding:14px 11px;background:#fff;border:1px solid #e9edf1;min-width:0}.metric strong{display:block;font-size:18px;letter-spacing:-.7px;margin:6px 0 3px;overflow-wrap:anywhere}.metric .muted{font-size:11px}.metric .label{font-size:12px;font-weight:700}.new{color:var(--green)}.used{color:var(--blue)}.carrot{color:var(--orange)}.segments{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 13px}.segments button{padding:7px 14px;border-radius:22px;color:#798797;background:#e9edf2;font-size:13px;font-weight:650}.segments .active{background:var(--ink);color:#fff}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}.filters input,.filters select{font-size:12px;border-radius:20px;padding:9px 12px}.result{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}.result:last-child{border-bottom:0;padding-bottom:2px}.result-icon{width:42px;height:42px;border-radius:12px;background:#f3f6f8;flex:none;display:grid;place-items:center;font-size:20px}.result strong{font-size:19px;letter-spacing:-.5px;display:block}.result .label{font-size:12px;font-weight:750}.linkbtn{border-radius:18px;padding:7px 13px;border:1px solid #e0e6ec;font-weight:650;font-size:12px;white-space:nowrap;background:#fff}.info{font-size:12px;color:#627486;background:#eef3f6;border-radius:11px;padding:10px 13px;line-height:1.6;margin:8px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px;font-size:12px;color:#64778a;font-weight:600}.field input,.field select,.field textarea{font-size:14px;font-weight:400}.full{grid-column:1/-1}.profilecard{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);width:100%;padding:16px;border-radius:15px;margin:9px 0}.profilecard .avatar{width:42px;height:42px;font-size:18px}.login{max-width:420px;margin:8vh auto;padding:24px}.login h1{margin:24px 0 5px}.login .brand{font-size:23px}.dategroup{padding:7px 0 4px;font-size:15px;font-weight:800}.toast{position:fixed;left:50%;bottom:90px;z-index:30;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);padding:12px 15px;border-radius:12px;background:#18394c;color:white;box-shadow:0 7px 22px #0002;font-size:13px;display:none}.toast.error{background:#9b3939}.busy{display:none;position:fixed;top:0;height:3px;background:#27a88d;width:100%;z-index:40;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.28}}.modal{border:0;border-radius:20px;padding:20px;max-width:480px;width:calc(100% - 30px);max-height:85vh;overflow:auto;color:var(--ink);box-shadow:0 20px 70px #08121f44}.modal::backdrop{background:#14233470}.modal h2{margin-bottom:16px}.modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.report-numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.report-numbers .metric{background:#f7f9fa}.preview{max-width:100%;max-height:180px;object-fit:contain;border-radius:12px;display:block;margin:auto}.hide{display:none!important}.grocery-btn{font-size:12px;color:var(--green);padding:7px 6px;white-space:nowrap}.nowrap{white-space:nowrap}.kpi-total{font-size:27px;font-weight:850;color:var(--green)}.break{overflow-wrap:anywhere}
@@ -35,6 +35,42 @@ const tabs=[['smart','⌂','스마트쇼핑'],['partner','↗','쿠팡파트너�
 const S={token:'',profile:null,profiles:[],tab:'smart',view:'',memo:[],watch:[],partner:{},links:[],watchId:'',filter:'ALL',sort:'price',region:'',query:'',history:[],purchases:[],report:[],historyStart:'',historyEnd:'',reportStart:'',reportEnd:'',busy:false,error:'',loaded:false};
 Object.assign(S,{user:null,authReady:false,member:null,adminData:{users:[]},adminReport:[],adminStart:'',adminEnd:'',applications:[],integrations:{},edgeStatus:null,remote:[],remoteLoading:false,remoteError:'',remoteQuery:'',model:'',remoteSort:'relevance'});
 let requestEpoch=0;
+const APP_VERSION='2.1.1';
+const release={state:'CHECKING',latest:'',message:'',checking:null};
+function enforceRelease(state,latest='',message=''){
+  release.state=state;release.latest=latest;release.message=message;
+  if(state!=='READY'){
+    // Remove the previously rendered shopping data from the screen and memory.
+    clearProfile();
+    closeModal();
+  }
+  render();
+}
+async function checkRelease({quiet=false}={}){
+  if(release.checking)return release.checking;
+  const task=(async()=>{
+    if(!quiet){release.state='CHECKING';render();}
+    try{
+      if(!db)throw Error(dbInitError||'Supabase 연결 모듈을 불러오지 못했습니다.');
+      const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);let res;try{res=await db.rpc('sm_release_status').abortSignal(controller.signal);}finally{clearTimeout(timer);}const {data,error}=res;
+      if(error||!data||typeof data.latestVersion!=='string'||!/^\d+\.\d+\.\d+$/.test(data.latestVersion))throw Error('서버 버전 정보를 확인하지 못했습니다.');
+      if(data.latestVersion!==APP_VERSION){enforceRelease('UPDATE',data.latestVersion);return false;}
+      // Only a successful server check can clear an update/connection block.
+      release.state='READY';release.latest=data.latestVersion;release.message='';
+      if(!quiet)render();
+      return true;
+    }catch(e){enforceRelease('ERROR','',e.message||'버전을 확인할 수 없습니다.');return false;}
+  })();
+  release.checking=task;
+  try{return await task;}finally{release.checking=null;}
+}
+function releaseScreen(){
+ const update=release.state==='UPDATE',checking=release.state==='CHECKING';
+ return '<main class="login"><div class="brand"><span class="logo">SM</span>SHOP MATE</div><div class="join-icon">'+(checking?'◷':update?'↻':'!')+'</div><h1>'+(checking?'최신 버전 확인 중':update?'새 버전으로 업데이트해 주세요':'버전 확인이 필요합니다')+'</h1><p class="muted" style="margin:10px 0">현재 버전 '+h(APP_VERSION)+(release.latest?' · 최신 버전 '+h(release.latest):'')+'</p>'+(checking?'<p class="info">앱을 시작하기 전에 서버 버전을 확인하고 있습니다.</p>':update?'<p class="info">최신 버전에만 접속할 수 있습니다. 최신 화면을 불러온 후 다시 이용하세요.</p>'+btn('최신 버전 실행','update-now','primary wide'):'<p class="info break">'+h(release.message)+'</p>'+btn('버전 다시 확인','retry','primary wide'))+'</main>';
+}
+function updateNow(){const u=new URL(APP_URL);u.searchParams.set('v',release.latest||APP_VERSION);u.searchParams.set('_',String(Date.now()));window.location.replace(u.href);}
+function onUpdateError(details){const version=String(details||'');enforceRelease('UPDATE',/^\d+\.\d+\.\d+$/.test(version)?version:'');}
+
 const DB_URL='https://dmdikjekusmdkdpiidpc.supabase.co';
 const DB_KEY='sb_publishable_7TtaoXTjTsKrv-fXQHDpWg_Q7VvIosS';
 const APP_URL='https://omanbangja-cloud.github.io/SHOP_MATE_WEB/';
@@ -42,11 +78,11 @@ let db=null,dbInitError='';
 try{if(window.supabase?.createClient)db=window.supabase.createClient(DB_URL,DB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}catch(e){dbInitError=e?.message||'설정 초기화 실패';}
 let toastTimer=0;
 function toast(msg,error=false){const t=$('toast');t.textContent=msg;t.className='toast'+(error?' error':'');t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3500);}
-async function api(action,params={}){if(!db||!S.user)throw new Error('Google 로그인이 필요합니다.');const actor=S.user.id;const {data,error}=await db.rpc('sm_api',{p_action:action,p_profile_id:S.profile?.userId||null,p_payload:params});if(error)throw new Error(error.message);if(S.user?.id!==actor)throw new Error('로그인 계정이 변경되었습니다.');return data;}
-async function loginGoogle(){if(!db)throw new Error('Supabase 연결 모듈을 불러오지 못했습니다.');const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:APP_URL,queryParams:{prompt:'select_account'}}});if(error)throw error;}
+async function api(action,params={}){if(release.state!=='READY')throw Error('최신 버전 확인이 필요합니다.');if(!db||!S.user)throw new Error('Google 로그인이 필요합니다.');const actor=S.user.id;const {data,error}=await db.rpc('sm_api',{p_action:action,p_profile_id:S.profile?.userId||null,p_payload:{...params,clientVersion:APP_VERSION}});if(error){if(error.message==='SM_UPDATE_REQUIRED'){onUpdateError(error.details);throw Error('최신 버전으로 업데이트해 주세요.');}if(error.message==='SM_RELEASE_UNAVAILABLE'){enforceRelease('ERROR','','서버 버전 정보가 없습니다.');throw Error('버전 확인이 필요합니다.');}throw new Error(error.message);}if(S.user?.id!==actor||release.state!=='READY')throw new Error('로그인 또는 버전 상태가 변경되었습니다.');return data;}
+async function loginGoogle(){if(!await checkRelease({quiet:true}))return;if(!db)throw new Error('Supabase 연결 모듈을 불러오지 못했습니다.');const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:APP_URL,queryParams:{prompt:'select_account'}}});if(error)throw error;}
 function clearProfile(){requestEpoch++;Object.assign(S,{profile:null,profiles:[],member:null,memo:[],watch:[],links:[],partner:{},report:[],history:[],purchases:[],adminData:{users:[]},adminReport:[],applications:[],integrations:{},edgeStatus:null,remote:[],remoteLoading:false,remoteError:'',remoteQuery:'',model:'',query:'',view:'',tab:'smart',token:''});}
 async function logout(){if(db){const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;}clearProfile();S.user=null;S.error='';S.authReady=true;closeModal();render();}
-async function initAuth(){clearProfile();S.error='';S.authReady=false;S.user=null;render();try{if(!db)throw new Error(dbInitError||'연결 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하세요.');const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session){const verified=await db.auth.getUser();if(verified.error)throw verified.error;S.user=verified.data.user;await loadProfiles();}}catch(e){S.error=e.message||String(e);}finally{S.authReady=true;render();}}
+async function initAuth(){clearProfile();S.error='';S.authReady=false;S.user=null;render();if(!await checkRelease())return;try{if(!db)throw new Error(dbInitError||'연결 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하세요.');const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session){const verified=await db.auth.getUser();if(verified.error)throw verified.error;S.user=verified.data.user;await loadProfiles();}}catch(e){S.error=e.message||String(e);}finally{S.authReady=true;render();}}
 
 function err(e){toast(e.message||String(e),true);}
 async function run(fn){if(S.busy)return;S.busy=true;$('busy').style.display='block';try{await fn();}catch(e){err(e);}finally{S.busy=false;$('busy').style.display='none';}}
@@ -74,10 +110,10 @@ function memberScreen(){
  else if(state==='NEEDS_SUBID')body='<h1>Sub ID 연결 대기</h1><p class="muted">관리자에게 기존 계정 연결을 요청해 주세요.</p>'+btn('상태 다시 확인','retry','secondary wide');
  else body=empty('회원 정보를 확인하고 있습니다.')+btn('다시 확인','retry','secondary wide');
  if(S.user)body+='<div style="margin-top:12px">'+btn('Google 로그아웃','logout','secondary wide')+'</div>';
- return '<main class="login"><div class="brand"><span class="logo">SM</span>SHOP MATE <small>v2.1</small></div>'+body+'</main>';
+ return '<main class="login"><div class="brand"><span class="logo">SM</span>SHOP MATE <small>v2.1.1</small></div>'+body+'</main>';
 }
 
-function render(){if(!S.profile){$('app').innerHTML=memberScreen();return;}
+function render(){if(release.state!=='READY'){$('app').innerHTML=releaseScreen();return;}if(!S.profile){$('app').innerHTML=memberScreen();return;}
 let page='';
 if(S.view==='detail')page=detail();
 else if(S.view==='search')page=searchPage();
@@ -139,11 +175,11 @@ function back(){requestEpoch++;S.remoteLoading=false;S.view='';S.filter='ALL';re
 function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('이 브라우저는 음성 인식을 지원하지 않습니다.');return;}try{const r=new SR();r.lang='ko-KR';r.interimResults=false;r.onresult=e=>search(e.results[0][0].transcript);r.onerror=e=>toast('음성 인식 불가 ('+e.error+'). 브라우저 마이크 권한을 확인하세요.',true);r.start();toast('상품명을 말씀해 주세요.');}catch(e){err(e);}}
 function barcodeManual(code=''){modal('바코드 식별','<div class="full">'+field('GTIN 바코드 (8·12·13·14자리)','code',code,'required inputmode="numeric" maxlength="14" pattern="[0-9]{8,14}"')+'</div><p class="muted full">바코드를 상품명과 연결합니다. 확인된 상품만 검색하며, 찾지 못하면 직접 상품명을 입력할 수 있습니다.</p><div class="full">'+btn('바코드 사진 촬영','barcode-photo','secondary wide')+'</div>','barcodeForm','상품 확인');}
 async function edge(action,p={}){
- if(!db||!S.user||!S.profile)throw Error('승인된 계정으로 로그인하세요.');
+ if(release.state!=='READY')throw Error('최신 버전 확인이 필요합니다.');if(!db||!S.user||!S.profile)throw Error('승인된 계정으로 로그인하세요.');
  const actor=S.user.id;
- const {data,error}=await db.functions.invoke('shop-mate-search',{body:{action,profileId:S.profile.userId,...p}});
- if(S.user?.id!==actor)throw Error('로그인 계정이 변경되었습니다.');
- if(error||data?.error)throw Error(data?.error||'검색 함수가 연결되지 않았거나 응답하지 않습니다.');
+ const {data,error}=await db.functions.invoke('shop-mate-search',{body:{action,profileId:S.profile.userId,...p,clientVersion:APP_VERSION}});
+ if(S.user?.id!==actor||release.state!=='READY')throw Error('로그인 또는 버전 상태가 변경되었습니다.');
+ if(error||data?.error){let body=data;try{if(error?.context?.json)body=await error.context.json();}catch{}if(body?.error==='SM_UPDATE_REQUIRED'){onUpdateError(body.latestVersion);throw Error('최신 버전으로 업데이트해 주세요.');}if(body?.error==='SM_RELEASE_UNAVAILABLE'){enforceRelease('ERROR','','서버 버전 정보가 없습니다.');throw Error('버전 확인이 필요합니다.');}throw Error(body?.error||'검색 함수가 연결되지 않았거나 응답하지 않습니다.');}
  return data;
 }
 const providerName={COUPANG:'쿠팡',NAVER_WEB:'중고·당근 웹 인덱스',OFF:'상품 바코드 DB'};
@@ -178,6 +214,7 @@ function memoEdit(id){const m=S.memo.find(x=>x.item_id===id);if(!m||m.status==='
 function loadLib(src,name){if(window[name])return Promise.resolve(window[name]);return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=()=>window[name]?res(window[name]):rej(Error('라이브러리 확인 실패'));el.onerror=()=>rej(Error('인식 모듈을 불러오지 못했습니다.'));document.head.append(el);});}
 let photoEpoch=0;
 async function scanPhoto(file){
+ if(release.state!=='READY'||!S.profile)return;
  const gen=++photoEpoch,actor=S.user?.id;
  modal('사진 상품 식별','<div class="full"><img class="preview" id="ocrPreview" alt="선택한 상품 이미지"><p id="ocrStatus" class="info">문자 인식 중… 사진은 기기에서 처리됩니다.</p><div id="ocrCandidates"></div></div><div class="full">'+field('모델명 (우선 검색)','model','','maxlength="100" placeholder="예: ABC1234"')+'</div><div class="full">'+field('상품명 또는 브랜드','name','','maxlength="200"')+'</div><div class="full"><label class="field">인식된 문자<textarea id="ocrText" readonly></textarea></label></div>','photoForm','확인 후 검색');
  const isCurrent=()=>gen===photoEpoch&&actor===S.user?.id&&$('modal').open&&!!$('ocrStatus');
@@ -198,19 +235,19 @@ async function scanPhoto(file){
  finally{URL.revokeObjectURL(previewURL);if(worker)try{await worker.terminate();}catch{}}
 }
 async function scanBarcode(file){
- let code='';
+ const actor=S.user?.id;let code='';
  try{if('BarcodeDetector' in window){const im=await createImageBitmap(file);try{const hits=await new BarcodeDetector({formats:['ean_13','ean_8','upc_a','itf']}).detect(im);code=hits.find(x=>validGTIN(x.rawValue))?.rawValue||'';}finally{im.close();}}}catch{}
  if(!code){let url;try{const Z=await loadLib('https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js','ZXingBrowser');url=URL.createObjectURL(file);const hit=await new Z.BrowserMultiFormatReader().decodeFromImageUrl(url);const raw=hit.getText();if(validGTIN(raw))code=raw;}catch{}finally{if(url)URL.revokeObjectURL(url);}}
- barcodeManual(code);if(!code)toast('유효한 상품 바코드를 인식하지 못했습니다. 번호를 입력하세요.');
+ if(release.state!=='READY'||!S.profile||S.user?.id!==actor)return;barcodeManual(code);if(!code)toast('유효한 상품 바코드를 인식하지 못했습니다. 번호를 입력하세요.');
 }
 async function lookupBarcode(code){
  if(!validGTIN(code))throw Error('바코드 체크 숫자를 확인하세요.');
  const saved=await api('barcode.lookup',{barcode:code});let name=saved?.product_name||'',model=saved?.model_name||'',notice=saved?'내 상품 이름 기록':'';
  if(!name){try{const r=await edge('barcode',{barcode:code});const p=r.results?.[0]?.items?.[0];if(p?.name){name=p.name;notice='Open Food Facts (식품 정보, 확인 필요)';}else notice='등록된 상품을 찾지 못했습니다. 상품명을 직접 입력하세요.';}catch{notice='외부 바코드 DB 연결 전입니다. 상품명을 직접 입력하세요.';}}
- modal('바코드 상품 확인','<input type="hidden" name="barcode" value="'+h(code)+'"><p class="info full">'+h(notice)+'</p><div class="full">'+field('상품명','name',name,'required maxlength="200"')+'</div><div class="full">'+field('모델명 (선택)','model',model,'maxlength="100"')+'</div><label class="row full"><input type="checkbox" name="remember"> 확인한 상품 이름을 내 DB에 저장</label>','barcodeConfirm','확인 후 검색');
+ if(release.state!=='READY'||!S.profile)return;modal('바코드 상품 확인','<input type="hidden" name="barcode" value="'+h(code)+'"><p class="info full">'+h(notice)+'</p><div class="full">'+field('상품명','name',name,'required maxlength="200"')+'</div><div class="full">'+field('모델명 (선택)','model',model,'maxlength="100"')+'</div><label class="row full"><input type="checkbox" name="remember"> 확인한 상품 이름을 내 DB에 저장</label>','barcodeConfirm','확인 후 검색');
 }
 
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;if(a==='close-modal'){closeModal();return;}if(S.busy)return;
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;if(a==='close-modal'){closeModal();return;}if(a==='update-now'){updateNow();return;}if(release.state!=='READY'&&a!=='retry')return;if(S.busy)return;
 switch(a){
 case 'retry':run(initAuth);break;
 case 'google-login':run(loginGoogle);break;
@@ -272,7 +309,11 @@ case 'unitForm':{p.save=p.save==='on';const r=await api('unit.calculate',p);cons
 }});});
 $('photo').addEventListener('change',()=>{const f=$('photo').files[0];$('photo').value='';if(f)scanPhoto(f);});
 $('barcodePhoto').addEventListener('change',()=>{const f=$('barcodePhoto').files[0];$('barcodePhoto').value='';if(f)run(()=>scanBarcode(f));});
-document.title='SHOP MATE · v2.1';render();run(initAuth);
+document.title='SHOP MATE · v2.1.1';render();run(initAuth);
+const recheck=()=>{if(release.state==='READY')void checkRelease({quiet:true});};
+window.addEventListener('focus',recheck);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')recheck();});
+window.setInterval(()=>{if(document.visibilityState==='visible')recheck();},60000);
 if(db)db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){clearProfile();S.user=null;S.authReady=true;S.error='';closeModal();render();}});
 })();
 </script>

@@ -17,7 +17,7 @@ const hex=(a:ArrayBuffer)=>Array.from(new Uint8Array(a),b=>b.toString(16).padSta
 const hash=async(s:string)=>hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
 async function call(path:string,params:unknown,token:string,key:string) {
   const r=await fetch(base+"/rest/v1/rpc/"+path,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(params),signal:AbortSignal.timeout(10000)});
-  if(!r.ok)throw Error("DB_"+r.status);
+  if(!r.ok){try{const d=await r.json();if(d.message==="SM_UPDATE_REQUIRED"||d.message==="SM_RELEASE_UNAVAILABLE")throw Error(d.message);}catch(e){if(e instanceof Error&&e.message.startsWith("SM_"))throw e;}throw Error("DB_"+r.status);}
   return await r.json();
 }
 const srv=(path:string,p:unknown)=>call(path,p,service,service);
@@ -107,7 +107,7 @@ Deno.serve(async(req:Request)=>{
     const input=JSON.parse(raw);
     const uid=str(input.profileId,80);
     let ctx;
-    try{ctx=await call("sm_api",{p_action:"integration.context",p_profile_id:uid,p_payload:{}},token,publicKey)}catch{return json({error:"MEMBERSHIP"},403)}
+    try{ctx=await call("sm_api",{p_action:"integration.context",p_profile_id:uid,p_payload:{clientVersion:str(input.clientVersion,40)}},token,publicKey)}catch(e){if(e instanceof Error&&e.message==="SM_UPDATE_REQUIRED")return json({error:"SM_UPDATE_REQUIRED"},409);if(e instanceof Error&&e.message==="SM_RELEASE_UNAVAILABLE")return json({error:"SM_RELEASE_UNAVAILABLE"},503);return json({error:"MEMBERSHIP"},403)}
     if(!ctx?.subId||ctx.userId!==uid)return json({error:"MEMBERSHIP"},403);
     if(input.action==="status"){
       if(ctx.role!=="ADMIN")return json({error:"AUTH"},403);
