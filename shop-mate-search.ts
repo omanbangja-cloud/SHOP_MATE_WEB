@@ -29,19 +29,65 @@ function validGTIN(v:string){if(!/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(v))retu
 function norm(v:string){return v.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"")}
 function modelMatch(title:string,model:string){return !model||norm(title).includes(norm(model))}
 type Item={id:string,title:string,price:number|null,shipping:number|null,url:string,image:string,market:string,provider:string,source:string,modelMatch?:boolean};
-async function coupang(query:string,sid:string,model:string):Promise<Item[]>{
-  const path="/v2/providers/affiliate_open_api/apis/openapi/products/search";
-  const queryString=new URLSearchParams({keyword:query,limit:"10",subId:sid}).toString();
+// All Coupang calls use the same server-only signer and exact encoded query.
+async function coupangRequest(method:string,route:string,params=new URLSearchParams(),body?:unknown){
+  if(!access||!secret)throw Error("COUPANG_NOT_CONFIGURED");
+  const path="/v2/providers/affiliate_open_api/apis/openapi"+route, queryString=params.toString();
   const date=new Date().toISOString().slice(2,19).replace(/[-:]/g,"")+"Z";
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
-  // Signed date + HTTP method + exact URL path + exact query string, without '?'.
-  const sig=hex(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(date+"GET"+path+queryString)));
+  const sig=hex(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(date+method+path+queryString)));
   const auth="CEA algorithm=HmacSHA256, access-key="+access+", signed-date="+date+", signature="+sig;
-  const res=await fetch("https://api-gateway.coupang.com"+path+"?"+queryString,{headers:{Authorization:auth},signal:AbortSignal.timeout(10000),redirect:"error"});
+  const res=await fetch("https://api-gateway.coupang.com"+path+(queryString?"?"+queryString:""),{method,headers:{Authorization:auth,...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(10000),redirect:"error"});
   if(!res.ok)throw Error("COUPANG_HTTP_"+res.status);
   const data=await res.json();
-  if(String(data.rCode)!=="0"||!Array.isArray(data.data?.productData))throw Error("COUPANG_RESPONSE");
-  return data.data.productData.slice(0,10).flatMap((x:Record<string,unknown>)=>{
+  if(String(data.rCode)!=="0"){const code=String(data.rCode??"");throw Error(/^[-A-Z0-9_]{1,20}$/.test(code)?"COUPANG_CODE_"+code.replace(/-/g,"_"):"COUPANG_RESPONSE");}
+  return data.data;
+}
+const HOME="https://www.coupang.com/";
+async function deeplink(sid:string){
+  const data=await coupangRequest("POST","/deeplink",new URLSearchParams(),{coupangUrls:[HOME],subId:sid});
+  if(!Array.isArray(data)||data.length!==1||allowedURL(data[0]?.originalUrl,"coupang.com")!==HOME)throw Error("COUPANG_LINK_SCHEMA");
+  const url=allowedURL(data[0]?.shortenUrl,"coupang.com");
+  if(!url||new URL(url).hostname!=="link.coupang.com")throw Error("COUPANG_LINK_SCHEMA");
+  return [{url}];
+}
+function isoDay(d:Date){return d.toISOString().slice(0,10)}
+function yesterdayKST(){return isoDay(new Date(Date.now()+9*3600000-86400000))}
+function validDay(d:string){return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&isoDay(new Date(d))===d}
+function reportRange(start:string,end:string){
+  return validDay(start)&&validDay(end)&&start>="2018-11-01"&&end<=yesterdayKST()&&start<=end&&(Date.parse(end)-Date.parse(start))/86400000<30;
+}
+function reportNumber(v:unknown,integer=false):number{
+  if(typeof v!=="number"||!Number.isFinite(v)||Math.abs(v)>1e12||(integer&&(!Number.isSafeInteger(v)||v<0)))throw Error("COUPANG_REPORT_SCHEMA");
+  return v;
+}
+type DayReport={report_date:string,gmv:number,order:number,cancel:number,commission:number,click:number};
+async function commissionReport(sid:string,start:string,end:string){
+  const data=await coupangRequest("GET","/reports/commission",new URLSearchParams({startDate:start.replace(/-/g,""),endDate:end.replace(/-/g,""),subId:sid,page:"0"}));
+  // Do not publish incomplete pages; shorten the period if the API page is full.
+  if(!Array.isArray(data))throw Error("COUPANG_REPORT_SCHEMA");
+  if(data.length>=1000)throw Error("COUPANG_REPORT_PAGE_LIMIT");
+  const dates=new Map<string,DayReport>(),seen=new Set<string>();
+  for(const x of data){
+    if(!x||typeof x.date!=="string"||!/^\d{8}$/.test(x.date))throw Error("COUPANG_REPORT_SCHEMA");
+    // Never release a different member's data, even if the upstream filter fails.
+    if(x.subId!==sid)throw Error("COUPANG_REPORT_SCOPE");
+    const d=x.date.slice(0,4)+"-"+x.date.slice(4,6)+"-"+x.date.slice(6);
+    if(!validDay(d)||d<start||d>end)throw Error("COUPANG_REPORT_SCHEMA");
+    if(typeof x.trackingCode!=="string")throw Error("COUPANG_REPORT_SCHEMA");
+    const id=JSON.stringify([x.date,x.trackingCode,x.subId]);
+    if(seen.has(id))throw Error("COUPANG_REPORT_DUPLICATE");
+    seen.add(id);
+    const row=dates.get(d)||{report_date:d,gmv:0,order:0,cancel:0,commission:0,click:0};
+    row.gmv+=reportNumber(x.gmv);row.order+=reportNumber(x.order,true);row.cancel+=reportNumber(x.cancel,true);row.commission+=reportNumber(x.commission);row.click+=reportNumber(x.click,true);
+    dates.set(d,row);
+  }
+  return [...dates.values()].sort((a,b)=>b.report_date.localeCompare(a.report_date));
+}
+async function coupang(query:string,sid:string,model:string):Promise<Item[]>{
+  const data=await coupangRequest("GET","/products/search",new URLSearchParams({keyword:query,limit:"10",subId:sid}));
+  if(!Array.isArray(data?.productData))throw Error("COUPANG_SEARCH_SCHEMA");
+  return data.productData.slice(0,10).flatMap((x:Record<string,unknown>)=>{
     const url=allowedURL(x.productUrl,"coupang.com"),title=textOnly(x.productName,300);
     // Product API price excludes unknown shipping; never infer total or fake free shipping.
     const price=typeof x.productPrice==="number"&&Number.isFinite(x.productPrice)&&x.productPrice>=0?x.productPrice:null;
@@ -111,7 +157,44 @@ Deno.serve(async(req:Request)=>{
     if(!ctx?.subId||ctx.userId!==uid)return json({error:"MEMBERSHIP"},403);
     if(input.action==="status"){
       if(ctx.role!=="ADMIN")return json({error:"AUTH"},403);
-      return json({coupangConfigured:!!(access&&secret),naverConfigured:!!(naverId&&naverSecret),barcodeAvailable:true,reportsEnabled:false});
+      return json({coupangConfigured:!!(access&&secret),naverConfigured:!!(naverId&&naverSecret),barcodeAvailable:true,reportsEnabled:true,deeplinkEnabled:true});
+    }
+    // All operations are bound to the server-verified profile and immutable Sub ID.
+    const requestCoupang=(provider:string,key:string,task:()=>Promise<unknown[]>)=>access&&secret
+      ?cached(provider,uid+"\u0000"+ctx.subId+"\u0000"+key,uid,task)
+      :Promise.resolve({provider,state:"NOT_CONFIGURED",items:[]});
+    if(input.action==="connectionTest"){
+      if(ctx.role!=="ADMIN")return json({error:"AUTH"},403);
+      const day=yesterdayKST();
+      const results=await Promise.all([
+        requestCoupang("COUPANG","test-water-v22",()=>coupang("생수",ctx.subId,"")),
+        requestCoupang("COUPANG_LINK","home-v22",()=>deeplink(ctx.subId)),
+        requestCoupang("COUPANG_REPORT",day+"|"+day,()=>commissionReport(ctx.subId,day,day))
+      ]);
+      return json({results:results.map(r=>({provider:r.provider,state:r.state,code:"code" in r?r.code:undefined,fetchedAt:"fetchedAt" in r?r.fetchedAt:undefined,itemCount:Array.isArray(r.items)?r.items.length:0}))});
+    }
+    if(input.action==="generateLink"||input.action==="adminGenerateLink"){
+      const admin=input.action==="adminGenerateLink";
+      if(admin&&ctx.role!=="ADMIN")return json({error:"AUTH"},403);
+      const targetId=admin?str(input.targetUserId,80):uid;
+      const target=await srv("sm_link_target",{user_arg:targetId});
+      if(!target?.subId||target.userId!==targetId||(!admin&&target.subId!==ctx.subId))return json({error:"MEMBERSHIP"},403);
+      // Keep existing links unless an administrator explicitly requests replacement.
+      if(target.hasLink&&!(admin&&input.replace===true))return json({result:{state:"EXISTS",items:[]}});
+      const result=access&&secret?await cached("COUPANG_LINK",targetId+"\u0000"+target.subId+"\u0000home-v22",targetId,()=>deeplink(target.subId)):{provider:"COUPANG_LINK",state:"NOT_CONFIGURED",items:[]};
+      if(["OK","CACHED"].includes(result.state)){
+        const url=allowedURL(result.items?.[0]?.url,"coupang.com");
+        if(!url||new URL(url).hostname!=="link.coupang.com")throw Error("COUPANG_LINK_SCHEMA");
+        await srv("sm_save_generated_link",{user_arg:targetId,sid_arg:target.subId,url_arg:url,replace_arg:admin&&input.replace===true});
+      }
+      // No other account's link is returned to the caller.
+      return json({result:{state:result.state,code:"code" in result?result.code:undefined}});
+    }
+    if(input.action==="report"){
+      const start=str(input.startDate,10),end=str(input.endDate,10);
+      if(!reportRange(start,end))return json({error:"REPORT_DATE_RANGE"},400);
+      const result=await requestCoupang("COUPANG_REPORT",start+"|"+end,()=>commissionReport(ctx.subId,start,end));
+      return json({result,startDate:start,endDate:end});
     }
     if(input.action==="barcode"){
       const code=str(input.barcode,14);
